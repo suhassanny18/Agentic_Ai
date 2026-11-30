@@ -1,17 +1,17 @@
-# Secrets & environment files
+# Environment & Secrets
 .env
 .env.local
 .env.*
 !.env.example
 
-# Python & Jupyter artifacts
+# Python & Jupyter
 __pycache__/
 *.py[cod]
 *$py.class
 .ipynb_checkpoints/
 *.ipynb_checkpoints
 
-# Virtual environments
+# Virtual Environments
 .venv/
 venv/
 env/

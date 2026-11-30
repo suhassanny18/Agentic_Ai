@@ -1,44 +1,44 @@
 # 📚 Day 2: Prompts, Memory & Building an AI Agent
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Suhas/agenticAI/blob/main/DAY2/task.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JAY4IGNITE/agenticAI/blob/main/DAY2/task.ipynb)
 
-A complete walkthrough of the ideas, setup, and code behind **Day 2** of the Agentic AI Workshop.
-
----
-
-## 🎯 Assignment Summary
-Create a full chat-based AI agent for **BrightPage Stationery & Office Supplies** from the ground up, with in-context few-shot intent labeling, structured JSON order extraction, sliding-window conversation memory, production-grade error handling, and an interactive Colab dashboard.
-
-- **Main Notebook:** [`task.ipynb`](file:///c:/Users/Suhas/AgenticAI/DAY2/task.ipynb)
-- **Business Scenario:** BrightPage Stationery & Office Supplies
-- **Model Involved:** `openai/gpt-oss-120b` through the Groq API
+Comprehensive guide, concepts, and implementation details for **Day 2** of the Agentic AI Workshop.
 
 ---
 
-## 🧠 Core Engineering Ideas
+## 🎯 Task Overview
+Build a complete conversational AI agent for **BrightPage Stationery & Office Supplies** from scratch, featuring in-context few-shot intent classification, structured JSON order extraction, conversational sliding-window memory, production error resilience, and an interactive Colab dashboard.
+
+- **Primary Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY2/task.ipynb)
+- **Domain:** BrightPage Stationery & Office Supplies
+- **Model Used:** `openai/gpt-oss-120b` via Groq API
+
+---
+
+## 🧠 Core Engineering Principles
 
 ### 1. The 4-Pillar System Prompt
-Each production-ready agent prompt rests on four tuned pillars:
-- **ROLE:** Who the agent is and where its scope ends (*"You are BrightPage Assistant, helping customers with school and office stationery..."*).
-- **FACTS:** Verified stock, pricing, delivery terms, and discounts:
+Every production agent prompt requires four calibrated pillars:
+- **ROLE:** Identity and scope boundary (*"You are BrightPage Assistant, helping customers with school and office stationery..."*).
+- **FACTS:** Ground truth inventory, pricing, delivery policies, and discounts:
   - Ballpoint Pen: ₹10 | Gel Pen: ₹25
   - A4 Ruled Notebook (200 pgs): ₹80 | Unruled Notebook (200 pgs): ₹75
   - Spiral Sketchbook (A4): ₹150 | Sticky Notes (3x3 inch, 100 sheets): ₹40
-  - Free delivery above ₹500 (regular delivery takes 2-3 business days).
-  - Bulk discount: 10% off when buying 10 or more notebooks.
-- **RULES:** Operating guardrails:
-  - Do not promise same-day delivery.
-  - When an item is missing from FACTS (e.g., scientific calculators), answer: *"I will check with the store manager and update you."*
-- **FORMAT:** Short, courteous, under 60 words, in English or Telugu.
+  - Free delivery on orders above ₹500 (standard delivery: 2-3 business days).
+  - Bulk discount: 10% off for 10 or more notebooks.
+- **RULES:** Operational guardrails:
+  - Never promise same-day delivery.
+  - If an item is not in FACTS (e.g., scientific calculators), respond: *"I will check with the store manager and update you."*
+- **FORMAT:** Concise, polite, under 60 words, in English or Telugu.
 
 ### 2. In-Context Learning (Few-Shot Prompting)
-Instead of trusting the model's instinct, the prompt includes labelled input-output samples so the model sorts messages into exactly three classes:
-- `order`: The customer wants to buy something.
-- `inquiry`: The customer asks about prices, availability, or policy.
-- `complaint`: The customer reports a problem, damage, or lateness.
+Rather than relying on model intuition, we provide labelled input-output examples in the prompt to enforce strict classification into three discrete classes:
+- `order`: Customer desires to purchase items.
+- `inquiry`: Customer asks about prices, stock, or policy.
+- `complaint`: Customer reports an issue, damage, or delay.
 
 ### 3. Structured Output Extraction (JSON)
-Agents have to feed downstream APIs and databases. The model is told to turn natural-language customer orders into strict JSON schemas:
+Agents must interface with downstream APIs and databases. We instruct the model to parse natural conversational customer orders into strict JSON schemas:
 ```json
 {
   "items": [
@@ -50,71 +50,71 @@ Agents have to feed downstream APIs and databases. The model is told to turn nat
 }
 ```
 
-### 4. Hand-Built Conversation Memory (Sliding Window)
-Since LLMs are stateless, the calling code has to keep the message log:
-- Every user turn adds `{"role": "user", "content": ...}`.
-- Every assistant answer adds `{"role": "assistant", "content": ...}`.
-- **Sliding-Window Trimming (`window_turns`):** As the conversation lengthens, the oldest turns are cut so the context window is not exceeded and token costs stay down.
+### 4. Conversational Memory by Hand (Sliding Window)
+Because LLMs are stateless, client code must maintain the message history:
+- Each user turn appends `{"role": "user", "content": ...}`.
+- Each assistant response appends `{"role": "assistant", "content": ...}`.
+- **Sliding-Window Trimming (`MAX_TURNS`):** As the dialogue grows, older turns are sliced off to avoid exceeding the model's context window and incurring unnecessary token fees.
 
-### 5. Production-Grade Error Handling
-Dropped connections and API rate limits (HTTP 429) can break long-running agent flows. API requests sit inside sturdy `try / except` blocks that catch `groq.RateLimitError` and reply with friendly recovery messages.
+### 5. Production Error Resilience
+Network drops and API rate limits (HTTP 429) can crash long-running agent workflows. API calls are wrapped in robust `try / except` blocks catching `groq.RateLimitError` and returning user-friendly recovery messages.
 
 ---
 
-## 🏗️ Notebook Code Walkthrough
+## 🏗️ Notebook Implementation Breakdown
 
 ### Section 1: Setup & Environment
-Installs `groq`, `python-dotenv`, and `ipywidgets`, then performs layered API key lookup.
+Installs `groq`, `python-dotenv`, and `ipywidgets`, followed by multi-tier API key resolution.
 
 ### Section 2: 4-Pillar System Prompt & Basic Chat Loop
-Defines the BrightPage stationery prompt and a simple `ask_stationery(question)` function.
+Establishes the BrightPage stationery domain prompt and basic `ask_stationery(question)` query function.
 
-### Section 3: Few-Shot Customer Intent Labeler
-Implements `detect_intent(user_message)`, which returns exact labels:
+### Section 3: Few-Shot Customer Intent Classifier
+Implements `classify_intent(user_message)` returning exact labels:
 ```text
 Customer: "I want to buy 10 gel pens and 2 spiral sketchbooks" -> [order]
 Customer: "Do you have sticky notes in stock?"               -> [inquiry]
 Customer: "I received a torn sketchbook in my delivery"        -> [complaint]
 ```
 
-### Section 4: Structured JSON Order Parser
-Implements `parse_order_to_json(order_text)` with JSON validation, producing records that are ready to insert into a database.
+### Section 4: Structured JSON Order Extractor
+Implements `extract_order_json(order_text)` with JSON validation to produce structured records ready for database insertion.
 
-### Section 5: Python Basics for Agents
-- An inventory dictionary with item lookup and a price calculator.
+### Section 5: Python Foundations for Agents
+- Inventory dictionary with item lookup and pricing calculator.
 - Python type hints (`str`, `dict`, `list`) and docstrings.
-- A custom `@trace_call` logging decorator that records call arguments and how long each call took.
+- Custom `@log_call` execution logging decorator that records function call latency and arguments.
 
 ### Section 6: Stateful Agent with Sliding-Window Memory
-Implements a `BrightPageAgent` class that keeps state:
-- `memory`: A list of message dictionaries.
-- `window_turns`: The maximum number of turns kept (sliding window).
-- `send(user_input)`: The multi-turn chat method.
-- `clear_memory()`: Wipes the session context.
+Implements `BrightPageAgent` class maintaining state:
+- `memory`: History list of message dictionaries.
+- `max_turns`: Maximum conversational turns preserved (sliding window).
+- `chat(user_input)`: Multi-turn conversational interface.
+- `clear_memory()`: Reset session context.
 
 ### Section 7: Interactive Colab Dashboard
-A rich `ipywidgets` dashboard that offers:
-- A chat bubble feed showing the multi-turn conversation.
-- Policy-check shortcuts (bulk discount test, unlisted item test).
-- A widget that runs intent labeling.
-- A widget that performs structured JSON order extraction.
+Rich `ipywidgets` dashboard featuring:
+- Visual chat bubble stream with multi-turn history.
+- Policy verification presets (Bulk discount test, Unlisted item test).
+- Intent classification runner widget.
+- Structured JSON order extraction widget.
 
 ### Section 8: Student's 10% Verification Suite
-Three thorough experiments:
-1. **Temperature Comparison ($T=0.2$ vs $T=1.2$):** Shows that a low temperature keeps answers factual and compliant, while a high one yields inventive marketing taglines.
-2. **Hallucination Limit Test:** Asks about an unlisted item (*"Do you sell scientific calculators?"*) to check the model follows the rule: *"I will check with the store manager..."*.
-3. **Memory Window Test:** Gives a customer name in Turn 1, asks unrelated questions afterwards, and checks whether the agent remembers or forgets depending on the `window_turns` limit.
+Three rigorous experimental evaluations:
+1. **Temperature Variation ($T=0.2$ vs $T=1.2$):** Proves low temperature maintains factual compliance while high temperature generates creative marketing slogans.
+2. **Hallucination Boundary Test:** Inquires about an unlisted item (*"Do you sell scientific calculators?"*) to confirm the model adheres to the rule: *"I will check with the store manager..."*.
+3. **Memory Window Limit Test:** Tests memory retention by supplying a customer name in Turn 1, asking unrelated queries, and testing whether the agent remembers or forgets based on the `MAX_TURNS` boundary.
 
 ---
 
-## 🚀 Running the Notebook
+## 🚀 How to Run
 
-### On Google Colab
-1. Press the **Open In Colab** badge above.
-2. Save your `GROQ_API_KEY` under Colab **Secrets** with **Notebook access** switched **ON**.
-3. Execute every cell (`Ctrl + F9`).
+### In Google Colab
+1. Click the **Open In Colab** badge above.
+2. Add your `GROQ_API_KEY` in Colab **Secrets** with **Notebook access** set to **ON**.
+3. Run all cells (`Ctrl + F9`).
 
-### On Your Own Machine
-1. Make sure the root `.env` file has your `GROQ_API_KEY`.
-2. Launch `DAY2/task.ipynb` in VS Code or JupyterLab.
-3. Run all cells from first to last.
+### Locally
+1. Ensure the root `.env` file contains your `GROQ_API_KEY`.
+2. Open `DAY2/task.ipynb` in VS Code or JupyterLab.
+3. Run all cells from top to bottom.

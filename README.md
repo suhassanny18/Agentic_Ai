@@ -1,74 +1,72 @@
 # Agentic AI Workshop
 
-**Name:** Suhas | **Roll No:** 24B11CS049
-
-Repository holding the daily assignments, step-by-step agent designs, and practical exercises for the Agentic AI course.
+Repository for daily tasks, progressive agent architectures, and hands-on implementations in Agentic AI.
 
 ---
 
-## Daily Progress Tracker
+## Daily Task Tracker
 
-### [DAY 1] Basics & Your First API Request
-- **Folder:** [`DAY1/`](file:///c:/Users/Suhas/AgenticAI/DAY1)
-- **Full Walkthrough:** [`DAY1/README.md`](file:///c:/Users/Suhas/AgenticAI/DAY1/README.md)
-- **Notebook:** [`task.ipynb`](file:///c:/Users/Suhas/AgenticAI/DAY1/task.ipynb)
-- **Business Scenario:** Sweet Crumbs Home Bakery
-- **Ideas & Build:**
-  - How an LLM works under the hood: next-token prediction, estimating tokens, temperature, context window limits, and statelessness.
-  - Sending a first request to Groq through LangChain `ChatGroq` (`openai/gpt-oss-120b`).
-  - Adding a safety layer with Meta Llama Prompt Guard (`meta-llama/llama-prompt-guard-2-22m`).
-  - A notebook test panel with ready-made prompts.
+### [DAY 1] Fundamentals & First API Call
+- **Directory:** [`DAY1/`](file:///c:/Users/ramuv/AgenticAI/DAY1)
+- **Detailed Guide:** [`DAY1/README.md`](file:///c:/Users/ramuv/AgenticAI/DAY1/README.md)
+- **Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY1/task.ipynb)
+- **Domain:** Sweet Crumbs Home Bakery
+- **Concepts & Implementation:**
+  - Understanding LLM core mechanics: Next-token prediction, token estimation, temperature, context window limits, and statelessness.
+  - Making the first API call to Groq using LangChain `ChatGroq` (`openai/gpt-oss-120b`).
+  - Integrating safety checks using Meta Llama Prompt Guard (`meta-llama/llama-prompt-guard-2-22m`).
+  - Interactive notebook testing interface with preset prompts.
 
 ---
 
 ### [DAY 2] Prompts, Memory, and Building an Agent
-- **Folder:** [`DAY2/`](file:///c:/Users/Suhas/AgenticAI/DAY2)
-- **Full Walkthrough:** [`DAY2/README.md`](file:///c:/Users/Suhas/AgenticAI/DAY2/README.md)
-- **Notebook:** [`task.ipynb`](file:///c:/Users/Suhas/AgenticAI/DAY2/task.ipynb)
-- **Business Scenario:** BrightPage Stationery & Office Supplies
-- **Ideas & Build:**
-  - **4-Pillar System Prompt:** Tuning **Role**, **Facts** (catalogue prices, free delivery above ₹500, bulk discounts), **Rules** (fallback for unlisted items: *"I'll check with the store manager..."*), and **Format** (brief, under 60 words).
-  - **Few-Shot In-Context Prompting:** A precise customer intent labeler that outputs exactly `order`, `inquiry`, or `complaint`.
-  - **Structured JSON Output:** Converting free-form customer chat into JSON order records ready for a database.
-  - **Python Basics for Agents:** Inventory dictionaries, type hints, docstrings, and a `@trace_call` logging decorator.
-  - **Hand-Built Memory:** A multi-turn chat loop that trims history with a sliding window (`window_turns`) to stay inside the context window.
-  - **Error Handling:** Wrapping API calls in `try / except` to handle `RateLimitError` (429) and dropped connections smoothly.
-  - **Interactive Colab Dashboard:** An `ipywidgets` panel with live chat bubbles, quick policy shortcuts, an intent labeler, and JSON order extraction.
-  - **Student's 10% Verification Suite:** Experiments on temperature ($T=0.2$ vs $T=1.2$), hallucination limits, and memory window size.
+- **Directory:** [`DAY2/`](file:///c:/Users/ramuv/AgenticAI/DAY2)
+- **Detailed Guide:** [`DAY2/README.md`](file:///c:/Users/ramuv/AgenticAI/DAY2/README.md)
+- **Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY2/task.ipynb)
+- **Domain:** BrightPage Stationery & Office Supplies
+- **Concepts & Implementation:**
+  - **4-Pillar System Prompt:** Calibrating **Role**, **Facts** (catalogue prices, free delivery over ₹500, bulk discounts), **Rules** (unlisted item fallback: *"I'll check with the store manager..."*), and **Format** (concise, under 60 words).
+  - **Few-Shot In-Context Prompting:** High-accuracy customer intent classifier returning exact labels (`order`, `inquiry`, `complaint`).
+  - **Structured JSON Output:** Extracting unstructured conversational customer messages into database-ready order JSON schemas.
+  - **Python Foundations for Agents:** Inventory dictionaries, type hints, docstrings, and `@log_call` execution logging decorators.
+  - **Memory by Hand:** Stateful multi-turn conversation loop with sliding-window history trimming (`MAX_TURNS`) to preserve context window limits.
+  - **Error Resilience:** Wrapping API calls in `try / except` to catch `RateLimitError` (429) or connection drops gracefully.
+  - **Interactive Colab Dashboard:** `ipywidgets` interface featuring live chat bubbles, quick policy test presets, intent classifier tester, and JSON order extraction.
+  - **Student's 10% Verification Suite:** Experiments testing temperature variations ($T=0.2$ vs $T=1.2$), hallucination boundaries, and memory window limits.
 
 ---
 
-### [DAY 3] Prompt Templates, Memory, Evaluation & Agent Preview (Gemini API)
-- **Folder:** [`DAY3/`](file:///c:/Users/Suhas/AgenticAI/DAY3)
-- **Full Walkthrough:** [`DAY3/README.md`](file:///c:/Users/Suhas/AgenticAI/DAY3/README.md)
-- **Notebook:** [`task.ipynb`](file:///c:/Users/Suhas/AgenticAI/DAY3/task.ipynb)
-- **Business Scenarios:** Sweet Crumbs Home Bakery & BrightPage Stationery & Office Supplies
-- **Ideas & Build:**
-  - **Gemini API Setup:** Moved from Groq to `ChatGoogleGenerativeAI` (`gemini-3.5-flash-lite`) using `langchain-google-genai`.
-  - **LCEL Pipelines & Memory:** `ChatPromptTemplate`, `MessagesPlaceholder("chat_log")`, and `StrOutputParser()`.
-  - **Automated Prompt Scoring:** A CSV-powered test harness (`tests.csv`, `brightpage_tests.csv`) that tracks pass rates across prompt revisions.
-  - **Temperature & Consistency:** Comparing `temperature=0.3` with two runs at `temperature=1.0`.
-  - **LangChain Agent Preview:** `from langchain.agents import create_agent`, plus sorting tasks into `plain code`, `one LLM call`, or `agent`.
+### [DAY 3] Prompt Templates, Memory, Evaluation & Agent Sneak Peek (Gemini API)
+- **Directory:** [`DAY3/`](file:///c:/Users/ramuv/AgenticAI/DAY3)
+- **Detailed Guide:** [`DAY3/README.md`](file:///c:/Users/ramuv/AgenticAI/DAY3/README.md)
+- **Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY3/task.ipynb)
+- **Domains:** Sweet Crumbs Home Bakery & BrightPage Stationery & Office Supplies
+- **Concepts & Implementation:**
+  - **Gemini API Integration:** Migrated from Groq to `ChatGoogleGenerativeAI` (`gemini-3.5-flash-lite`) via `langchain-google-genai`.
+  - **LCEL Chains & Memory:** `ChatPromptTemplate`, `MessagesPlaceholder("history")`, and `StrOutputParser()`.
+  - **Automated Prompt Evaluation:** CSV-driven test harness (`tests.csv`, `brightpage_tests.csv`) measuring pass rates across prompt iterations.
+  - **Temperature & Stability:** Comparing `temperature=0.3` vs two runs at `temperature=1.0`.
+  - **LangChain Agent Sneak Peek:** `from langchain.agents import create_agent` and classifying jobs as `plain code`, `one LLM call`, or `agent`.
 
 ---
 
 ### [DAY 4] Tools, Structured Records, Sheets & Agent Traces
-- **Folder:** [`DAY4/`](file:///c:/Users/Suhas/AgenticAI/DAY4)
-- **Full Walkthrough:** [`DAY4/README.md`](file:///c:/Users/Suhas/AgenticAI/DAY4/README.md)
-- **Notebook:** [`task.ipynb`](file:///c:/Users/Suhas/AgenticAI/DAY4/task.ipynb)
-- **Business Scenarios:** Sweet Crumbs Home Bakery & BrightPage Stationery & Office Supplies
-- **Ideas & Build:**
-  - **Tool-Calling Agents:** `@tool` functions (`fetch_price`, `check_open`, `record_order`, plus BrightPage's `fetch_stationery_price`, `lookup_hours_and_fee`, `record_stationery_order`) connected to `create_agent` with `ChatGroq` (`openai/gpt-oss-20b`).
-  - **Pydantic Validation & `with_structured_output`:** Enforced the `CakeOrder` and `StationeryRequest` schemas and tried structured extraction on 5 untidy BrightPage customer messages.
-  - **Sheet Connection:** Linked Google Sheets through `gspread` in Colab, with a local CSV-based `LocalSheetMirror` fallback (`sweet_crumbs_orders.csv`, `brightpage_orders.csv`).
-  - **Customer Corner-Case Tests:** Confirmed that `"donut"` (not on the menu), a missing pickup date, and `0 cupcakes` never produce invalid sheet rows, then appended them to [`DAY3/tests.csv`](file:///c:/Users/Suhas/AgenticAI/DAY3/tests.csv) (13/13 passing).
-  - **Trace Reading & Break-It Test:** Counted model turns versus tool calls via `pretty_print()`, and showed how renaming `fetch_price` to `tool_one` (`"does stuff"`) breaks tool choice before putting it back.
+- **Directory:** [`DAY4/`](file:///c:/Users/ramuv/AgenticAI/DAY4)
+- **Detailed Guide:** [`DAY4/README.md`](file:///c:/Users/ramuv/AgenticAI/DAY4/README.md)
+- **Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY4/task.ipynb)
+- **Domains:** Sweet Crumbs Home Bakery & BrightPage Stationery & Office Supplies
+- **Concepts & Implementation:**
+  - **Tool-Calling Agents:** `@tool` decorators (`get_price`, `is_open`, `log_order` and BrightPage's `get_stationery_price`, `check_store_and_delivery`, `log_stationery_order`) wired into `create_agent` with `ChatGroq` (`openai/gpt-oss-20b`).
+  - **Pydantic Validation & `with_structured_output`:** Enforced `Order` and `StationeryOrder` schemas and tested structured extraction on 5 messy BrightPage customer messages.
+  - **Sheet Integration:** Connected to Google Sheets via `gspread` in Colab with a local CSV-backed `LocalWorksheet` mirror (`sweet_crumbs_orders.csv`, `brightpage_orders.csv`).
+  - **Customer Edge-Case Testing:** Verified `"donut"` (unlisted item), missing pickup date, and `0 cupcakes` prevent invalid sheet writes and added them to [`DAY3/tests.csv`](file:///c:/Users/ramuv/AgenticAI/DAY3/tests.csv) (13/13 passing).
+  - **Trace Inspection & Break-It Test:** Counted model vs tool calls using `pretty_print()`, and verified how renaming `get_price` to `tool1` (`"does stuff"`) breaks tool selection before restoring it.
 
 ---
 
 ## Setup & API Keys
 
-- **Day 1, Day 2 & Day 4** rely on a **Groq API Key** (`GROQ_API_KEY`).
-- **Day 3** relies on a **Google Gemini API Key** (`GOOGLE_API_KEY` from [Google AI Studio](https://aistudio.google.com/app/apikey)).
-- **Google Colab:** Put `GROQ_API_KEY` / `GOOGLE_API_KEY` into Colab Secrets (the 🔑 key icon in the left sidebar) and switch **"Notebook access"** to **ON**.
-- **Running Locally:** Keep all keys in one root `.env` file (found automatically by every day's notebook through `python-dotenv`). Copy `.env.example` to `.env` and fill in your keys.
+- **Day 1, Day 2 & Day 4** use **Groq API Key** (`GROQ_API_KEY`).
+- **Day 3** uses **Google Gemini API Key** (`GOOGLE_API_KEY` from [Google AI Studio](https://aistudio.google.com/app/apikey)).
+- **Google Colab:** Add `GROQ_API_KEY` / `GOOGLE_API_KEY` to Colab Secrets (the 🔑 Key icon on the left sidebar) and toggle **"Notebook access"** to **ON**.
+- **Local Runs:** Managed via the single root `.env` (automatically discovered across all days via `python-dotenv`). Copy `.env.example` to `.env` and add your keys.
