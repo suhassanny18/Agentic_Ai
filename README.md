@@ -153,13 +153,58 @@ A practical learning repository focused on understanding and developing Agentic 
 
 ---
 
-## 🚀 Workshop Learning Progression
+### 🔹 [DAY 7] Human-in-the-Loop, Task Hand-offs & Owner Approval
 
-| Day | Primary Focus |
-|---|---|
-| DAY 1 | 🧠 LLM Fundamentals & API Connectivity |
-| DAY 2 | 📝 Prompt Engineering & Conversation Memory |
-| DAY 3 | 🧩 Prompt Templates & Model Evaluation |
-| DAY 4 | 🛠️ Tool Calling & Structured Data |
-| DAY 5 | 📚 Memory Systems & RAG |
-| DAY 6 | 🔀 Workflow Orchestration with LangGraph |
+- **📂 Directory:** `DAY7/`
+- **📖 Detailed Guide:** `DAY7/README.md`
+- **📓 Notebook:** `task.ipynb`
+- **🏢 Domain:** BrightPage Stationery & Office Supplies
+
+**🎯 Concepts & Implementation:**
+- 🤝 Explored Human-in-the-Loop (HITL) systems, where AI agents transfer important decisions to human users.
+- 🔄 Implemented task hand-off mechanisms to pause agent execution and request human intervention when required.
+- 👨‍💼 Introduced owner approval workflows for sensitive business operations and high-value orders.
+- ⏸️ Studied how agent execution can be interrupted until the required approval is received.
+- ✅ Implemented approval and rejection handling to determine whether an operation should proceed.
+- 🛡️ Established human supervision to prevent unauthorized or unintended business actions.
+- 🔍 Examined the interaction between autonomous agent execution and human decision-making.
+
+---
+
+### 🔹 [DAY 8] Multi-Agent Systems & Supervisor-Based Architecture
+
+- **📂 Directory:** `DAY8/`
+- **📖 Detailed Guide:** `DAY8/README.md`
+- **📓 Notebook:** `task.ipynb`
+- **🏢 Domain:** BrightPage Stationery & Office Supplies
+
+**🎯 Concepts & Implementation:**
+- 🤖 Explored multi-agent architectures where multiple specialized AI agents collaborate to complete complex tasks.
+- 👨‍💼 Introduced the supervisor pattern to coordinate and manage multiple agents.
+- 🧠 Designed specialized agents with separate responsibilities and capabilities.
+- 🔀 Implemented task delegation, allowing the supervisor to assign work to the appropriate agent.
+- 🔗 Studied communication and information sharing between different agents.
+- 📋 Explored how the supervisor monitors agent responses and determines the next execution step.
+- ⚙️ Examined coordinated decision-making and workflow execution in an AI workforce.
+- 🎯 Understood how complex business operations can be divided into smaller tasks handled by specialized agents.
+
+---
+
+### 🔹 [DAY 9] External Integrations: Telegram, Google Sheets & Gmail
+
+- **📂 Directory:** `DAY9/`
+- **📖 Detailed Guide:** `DAY9/README.md`
+- **📓 Notebook:** `task.ipynb`
+- **🏢 Domain:** BrightPage Stationery & Office Supplies
+
+**🎯 Concepts & Implementation:**
+- 🔌 Explored connecting AI agents with external applications and third-party services.
+- 💬 Introduced Telegram integration to enable users to interact with AI agents through a messaging interface.
+- 📊 Connected Google Sheets to store, retrieve, and manage structured business information.
+- 📧 Explored Gmail integration for handling email-related operations through AI agents.
+- 🛠️ Studied how external services can be exposed as tools that agents can invoke when required.
+- 🔄 Examined information exchange between the AI agent and connected applications.
+- 🤖 Explored end-to-end automation by combining conversational AI with messaging, spreadsheet management, and email services.
+- 🎯 Understood how AI agents can move beyond answering questions and perform actions across multiple external platforms.
+
+---
