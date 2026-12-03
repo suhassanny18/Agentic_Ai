@@ -1,98 +1,165 @@
-# Agentic AI Workshop
+# 🤖 Agentic AI Workshop
 
-Repository for daily tasks, progressive agent architectures, and hands-on implementations in Agentic AI.
-
----
-
-## Daily Task Tracker
-
-### [DAY 1] Fundamentals & First API Call
-- **Directory:** [`DAY1/`](file:///c:/Users/ramuv/AgenticAI/DAY1)
-- **Detailed Guide:** [`DAY1/README.md`](file:///c:/Users/ramuv/AgenticAI/DAY1/README.md)
-- **Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY1/task.ipynb)
-- **Domain:** BrightPage Stationery & Office Supplies
-- **Concepts & Implementation:**
-  - Understanding LLM core mechanics: Next-token prediction, token estimation, temperature, context window limits, and statelessness.
-  - Making the first API call to Groq using LangChain `ChatGroq` (`openai/gpt-oss-120b`).
-  - Integrating safety checks using Meta Llama Prompt Guard (`meta-llama/llama-prompt-guard-2-22m`).
-  - Interactive notebook testing interface with preset prompts.
+A practical learning repository focused on understanding and developing Agentic AI systems through daily exercises, progressive implementations, and hands-on experimentation.
 
 ---
 
-### [DAY 2] Prompts, Memory, and Building an Agent
-- **Directory:** [`DAY2/`](file:///c:/Users/ramuv/AgenticAI/DAY2)
-- **Detailed Guide:** [`DAY2/README.md`](file:///c:/Users/ramuv/AgenticAI/DAY2/README.md)
-- **Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY2/task.ipynb)
-- **Domain:** BrightPage Stationery & Office Supplies
-- **Concepts & Implementation:**
-  - **4-Pillar System Prompt:** Calibrating **Role**, **Facts** (catalogue prices, free delivery over ₹500, bulk discounts), **Rules** (unlisted item fallback: *"I'll check with the store manager..."*), and **Format** (concise, under 60 words).
-  - **Few-Shot In-Context Prompting:** High-accuracy customer intent classifier returning exact labels (`order`, `inquiry`, `complaint`).
-  - **Structured JSON Output:** Extracting unstructured conversational customer messages into database-ready order JSON schemas.
-  - **Python Foundations for Agents:** Inventory dictionaries, type hints, docstrings, and `@log_call` execution logging decorators.
-  - **Memory by Hand:** Stateful multi-turn conversation loop with sliding-window history trimming (`MAX_TURNS`) to preserve context window limits.
-  - **Error Resilience:** Wrapping API calls in `try / except` to catch `RateLimitError` (429) or connection drops gracefully.
-  - **Interactive Colab Dashboard:** `ipywidgets` interface featuring live chat bubbles, quick policy test presets, intent classifier tester, and JSON order extraction.
-  - **Student's 10% Verification Suite:** Experiments testing temperature variations ($T=0.2$ vs $T=1.2$), hallucination boundaries, and memory window limits.
+## 📅 Daily Task Tracker
+
+### 🔹 [DAY 1] LLM Fundamentals & First API Integration
+
+- **📂 Directory:** [`DAY1/`](file:///c:/Users/ramuv/AgenticAI/DAY1)
+- **📖 Detailed Guide:** [`DAY1/README.md`](file:///c:/Users/ramuv/AgenticAI/DAY1/README.md)
+- **📓 Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY1/task.ipynb)
+- **🏢 Domain:** BrightPage Stationery & Office Supplies
+
+**🎯 Concepts & Implementation:**
+- 🧠 Studied the fundamental working principles of LLMs, including next-token prediction, token estimation, temperature, context window limitations, and statelessness.
+- 🔌 Established the first Groq API connection using LangChain's `ChatGroq` with `openai/gpt-oss-120b`.
+- 🛡️ Integrated Meta Llama Prompt Guard (`meta-llama/llama-prompt-guard-2-22m`) for input safety validation.
+- 💻 Developed an interactive notebook interface with predefined prompts for testing model responses.
 
 ---
 
-### [DAY 3] Prompt Templates, Memory, Evaluation & Agent Sneak Peek (Gemini API)
-- **Directory:** [`DAY3/`](file:///c:/Users/ramuv/AgenticAI/DAY3)
-- **Detailed Guide:** [`DAY3/README.md`](file:///c:/Users/ramuv/AgenticAI/DAY3/README.md)
-- **Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY3/task.ipynb)
-- **Domain:** BrightPage Stationery & Office Supplies
-- **Concepts & Implementation:**
-  - **Gemini API Integration:** Migrated from Groq to `ChatGoogleGenerativeAI` (`gemini-3.5-flash-lite`) via `langchain-google-genai`.
-  - **LCEL Chains & Memory:** `ChatPromptTemplate`, `MessagesPlaceholder("history")`, and `StrOutputParser()`.
-  - **Automated Prompt Evaluation:** CSV-driven test harness (`tests.csv`, `brightpage_tests.csv`) measuring pass rates across prompt iterations.
-  - **Temperature & Stability:** Comparing `temperature=0.3` vs two runs at `temperature=1.0`.
-  - **LangChain Agent Sneak Peek:** `from langchain.agents import create_agent` and classifying BrightPage jobs as `plain code`, `one LLM call`, or `agent`.
+### 🔹 [DAY 2] Prompt Engineering, Memory & AI Agent Development
+
+- **📂 Directory:** [`DAY2/`](file:///c:/Users/ramuv/AgenticAI/DAY2)
+- **📖 Detailed Guide:** [`DAY2/README.md`](file:///c:/Users/ramuv/AgenticAI/DAY2/README.md)
+- **📓 Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY2/task.ipynb)
+- **🏢 Domain:** BrightPage Stationery & Office Supplies
+
+**🎯 Concepts & Implementation:**
+- 📝 Designed a four-pillar system prompt consisting of **Role, Facts, Rules, and Format** to establish the agent's identity, business knowledge, operational boundaries, and response structure.
+- 🎯 Applied Few-Shot Prompting to develop a customer intent classifier that returns exact categories: `order`, `inquiry`, and `complaint`.
+- 📦 Implemented structured JSON extraction to transform customer messages into database-ready order information.
+- 🐍 Practiced Python concepts essential for agent development, including dictionaries, type hints, docstrings, and `@log_call` decorators.
+- 🧠 Built a basic conversation memory system using a stateful chat loop and sliding-window history management (`MAX_TURNS`).
+- ⚠️ Added exception handling for API rate limits (`429`), connection failures, and unexpected runtime errors.
+- 📊 Created an interactive Google Colab dashboard featuring chat interfaces, policy testing, intent classification, and JSON extraction.
+- 🧪 Conducted experiments comparing temperature values (`T=0.2` vs `T=1.2`), identifying hallucination boundaries, and examining memory limitations.
 
 ---
 
-### [DAY 4] Tools, Structured Records, Sheets & Agent Traces
-- **Directory:** [`DAY4/`](file:///c:/Users/ramuv/AgenticAI/DAY4)
-- **Detailed Guide:** [`DAY4/README.md`](file:///c:/Users/ramuv/AgenticAI/DAY4/README.md)
-- **Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY4/task.ipynb)
-- **Domain:** BrightPage Stationery & Office Supplies
-- **Concepts & Implementation:**
-  - **Tool-Calling Agent:** `@tool` decorators (`get_stationery_price`, `is_store_open`, `check_delivery_fee`, `log_stationery_order`) wired into `create_agent` with `ChatGroq` (`openai/gpt-oss-20b`).
-  - **Pydantic Validation & `with_structured_output`:** Enforced `StationeryOrder` schema and tested structured extraction on 5 messy BrightPage customer messages.
-  - **Sheet Integration:** Connected to Google Sheets (`BrightPage Stationery Orders`) via `gspread` in Colab with a local CSV-backed `LocalWorksheet` mirror (`brightpage_orders.csv`).
-  - **Customer Edge-Case Testing:** Verified `"scientific calculator"` (not in catalogue), missing delivery date, and `0 geometry box sets` prevent invalid sheet writes and added them to [`DAY3/brightpage_tests.csv`](file:///c:/Users/ramuv/AgenticAI/DAY3/brightpage_tests.csv) (13/13 passing).
-  - **Trace Inspection & Break-It Test:** Counted model vs tool calls using `pretty_print()`, and verified how renaming `get_stationery_price` to `tool1` (`"does stuff"`) breaks tool selection before restoring it.
+### 🔹 [DAY 3] Prompt Templates, Memory Management, Evaluation & Agent Introduction
+
+- **📂 Directory:** [`DAY3/`](file:///c:/Users/ramuv/AgenticAI/DAY3)
+- **📖 Detailed Guide:** [`DAY3/README.md`](file:///c:/Users/ramuv/AgenticAI/DAY3/README.md)
+- **📓 Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY3/task.ipynb)
+- **🏢 Domain:** BrightPage Stationery & Office Supplies
+
+**🎯 Concepts & Implementation:**
+- 🔌 Integrated Google's Gemini API using LangChain's `ChatGoogleGenerativeAI` and `langchain-google-genai`.
+- 🔄 Migrated the previous Groq-based implementation to Gemini (`gemini-3.5-flash-lite`).
+- 🧩 Developed reusable prompt pipelines using `ChatPromptTemplate`, `MessagesPlaceholder("history")`, and `StrOutputParser()`.
+- 📋 Created an automated prompt evaluation framework using CSV-based test datasets to measure response accuracy.
+- 🌡️ Examined response consistency by comparing different temperature configurations (`0.3` and `1.0`).
+- 🤖 Explored LangChain agent creation using `create_agent` and learned to differentiate between traditional programming, individual LLM calls, and agent-driven execution.
 
 ---
 
-### [DAY 5] Memory (`InMemorySaver` + `thread_id`) & RAG (`ChromaDB`)
-- **Directory:** [`DAY5/`](file:///c:/Users/ramuv/AgenticAI/DAY5)
-- **Detailed Guide:** [`DAY5/README.md`](file:///c:/Users/ramuv/AgenticAI/DAY5/README.md)
-- **Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY5/task.ipynb)
-- **Domain:** BrightPage Stationery & Office Supplies (+ 3-paragraph PDF Story RAG Lab)
-- **Concepts & Implementation:**
-  - **Thread Memory (`InMemorySaver` + `thread_id`):** Isolated multi-customer conversations (`"ravi"` vs `"sravani"`) combining recall, RAG policy answers, and sheet order logging.
-  - **RAG with `ChromaDB` & `all-MiniLM-L6-v2`:** Indexed 16 BrightPage store policies/FAQs and exposed `@tool search_brightpage_faq` alongside Day 4 tools.
-  - **Single-Agent Sign-Off (`tests.csv`):** Evaluated 18 test cases (13 BrightPage core/edge + 5 RAG policy tests) with a fresh `thread_id` per row, achieving **17/18 (94%)**.
-  - **Multi-Paragraph PDF RAG Lab (`story_rag.pdf`):** Extracted and chunked *The Whispering Umbrella* (3 paragraphs) with `pypdf`, indexed in ChromaDB, and verified grounded Q&A plus honest refusal on unanswerable questions.
+### 🔹 [DAY 4] Tool Calling, Structured Data, Google Sheets & Agent Monitoring
+
+- **📂 Directory:** [`DAY4/`](file:///c:/Users/ramuv/AgenticAI/DAY4)
+- **📖 Detailed Guide:** [`DAY4/README.md`](file:///c:/Users/ramuv/AgenticAI/DAY4/README.md)
+- **📓 Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY4/task.ipynb)
+- **🏢 Domain:** BrightPage Stationery & Office Supplies
+
+**🎯 Concepts & Implementation:**
+- 🛠️ Created a tool-enabled AI agent using LangChain's `@tool` decorator.
+- 🏷️ Implemented business functions for product pricing, store availability, delivery fee calculation, and order registration.
+- 🔗 Connected the tools to an agent powered by `ChatGroq` (`openai/gpt-oss-20b`).
+- 📐 Introduced Pydantic validation and `with_structured_output` to enforce the `StationeryOrder` data schema.
+- 📊 Connected Google Sheets using `gspread` to maintain customer order records.
+- 💾 Developed a CSV-backed `LocalWorksheet` implementation for local testing without requiring Google Sheets.
+- 🧪 Tested exceptional customer requests, including unavailable products, missing delivery dates, and zero-quantity orders.
+- 🚫 Implemented validation checks to prevent incomplete or invalid order records from being written to the spreadsheet.
+- ✅ Expanded the evaluation dataset and achieved 13/13 successful test cases.
+- 🔍 Examined agent execution traces using `pretty_print()` to understand model calls and tool execution sequences.
+- 🧰 Experimented with tool naming and descriptions to understand their influence on the agent's tool-selection accuracy.
 
 ---
 
-### [DAY 6] Workflows, Planning & LangGraph
-- **Directory:** [`DAY6/`](file:///c:/Users/ramuv/AgenticAI/DAY6)
-- **Detailed Guide:** [`DAY6/README.md`](file:///c:/Users/ramuv/AgenticAI/DAY6/README.md)
-- **Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY6/task.ipynb)
-- **Domain:** BrightPage Stationery & Office Supplies
-- **Concepts & Implementation:**
-  - **Plain-Python Router to LangGraph `StateGraph`:** Implemented `Intent` structured classifier (`handle`), `BrightPageState` (`TypedDict`), `classify`, `ask_agent`, `answer_faq`, `take_order`, `other`, `route`, `add_conditional_edges`, and Mermaid PNG rendering (`brightpage_router_graph.png`).
-  - **Focused Agents Inside Workflow Nodes:** Separated `faq_agent` (read-only pricing/FAQ/hours tools, no order logging) from `order_agent` (pricing + `log_stationery_order`) and a zero-LLM `other` branch.
-  - **Streamed Routing & Customer Edge Cases:** Verified **8/8** messages via `graph.stream(..., stream_mode="updates")`, handling ambiguous inquiries, Telugu-English code-mixed requests, and greetings cleanly.
-  - **Extended 4-Branch Workflow (`my_graph`):** Built `CustomShopState` with `complaint` routing and a post-order `review_order` node (`brightpage_extended_graph.png`) flagging bulk orders (`qty >= 10` or `discount > 0` or `total > 1000`) as `owner_review_required`.
+### 🔹 [DAY 5] Conversation Memory, RAG & Knowledge Retrieval
+
+- **📂 Directory:** [`DAY5/`](file:///c:/Users/ramuv/AgenticAI/DAY5)
+- **📖 Detailed Guide:** [`DAY5/README.md`](file:///c:/Users/ramuv/AgenticAI/DAY5/README.md)
+- **📓 Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY5/task.ipynb)
+- **🏢 Domain:** BrightPage Stationery & Office Supplies + PDF-based RAG Lab
+
+**🎯 Concepts & Implementation:**
+- 🧠 Implemented thread-specific conversation memory using `InMemorySaver` and `thread_id`.
+- 👥 Demonstrated isolated customer conversations using separate identifiers for different users.
+- 📚 Developed a Retrieval-Augmented Generation (RAG) pipeline using ChromaDB and the `all-MiniLM-L6-v2` embedding model.
+- 🗂️ Converted 16 BrightPage business policies and FAQs into searchable knowledge entries.
+- 🔎 Integrated document retrieval into the AI agent through a custom `search_brightpage_faq` tool.
+- 🔗 Combined knowledge retrieval with existing pricing, order-processing, and business tools.
+- 📈 Evaluated the complete agent using 18 test scenarios and achieved **17/18 successful results (94%)**.
+- 📄 Built an additional PDF-based RAG experiment using *The Whispering Umbrella*.
+- ✂️ Practiced document extraction, text chunking, embedding generation, and vector database indexing.
+- 🎯 Verified context-based question answering and tested the system's ability to reject questions unsupported by the available document.
 
 ---
 
-## Setup & API Keys
+### 🔹 [DAY 6] AI Workflows, Planning & LangGraph Implementation
 
-- **Day 1, Day 2, Day 4, Day 5 & Day 6** use **Groq API Key** (`GROQ_API_KEY`).
-- **Day 3** uses **Google Gemini API Key** (`GOOGLE_API_KEY` from [Google AI Studio](https://aistudio.google.com/app/apikey)).
-- **Google Colab:** Add `GROQ_API_KEY` / `GOOGLE_API_KEY` to Colab Secrets (the Key icon on the left sidebar) and toggle **"Notebook access"** to **ON**.
-- **Local Runs:** Managed via the single root `.env` (automatically discovered across all days via `python-dotenv`). Copy `.env.example` to `.env` and add your keys.
+- **📂 Directory:** [`DAY6/`](file:///c:/Users/ramuv/AgenticAI/DAY6)
+- **📖 Detailed Guide:** [`DAY6/README.md`](file:///c:/Users/ramuv/AgenticAI/DAY6/README.md)
+- **📓 Notebook:** [`task.ipynb`](file:///c:/Users/ramuv/AgenticAI/DAY6/task.ipynb)
+- **🏢 Domain:** BrightPage Stationery & Office Supplies
+
+**🎯 Concepts & Implementation:**
+- 🔀 Transformed a traditional Python-based intent router into a LangGraph `StateGraph` workflow.
+- 🏗️ Defined structured intent classification using `Intent` and established shared workflow data using `BrightPageState` (`TypedDict`).
+- ⚙️ Created dedicated processing nodes for classification, agent interaction, FAQ responses, order handling, and general queries.
+- 🔗 Configured conditional transitions using `add_conditional_edges` to control workflow execution.
+- 🗺️ Generated Mermaid diagrams to visualize the workflow architecture.
+- 🤖 Separated FAQ and order-processing agents to maintain independent responsibilities and tool permissions.
+- 📡 Tested real-time workflow updates using `graph.stream(..., stream_mode="updates")`.
+- 🌐 Validated eight customer interactions, including ambiguous queries, Telugu-English mixed messages, and general greetings.
+- 🔄 Extended the workflow with an additional complaint-handling branch and a post-order review stage.
+- 🚨 Introduced automated review conditions for bulk orders based on quantity (`qty >= 10`), discount, or total order value.
+- 🖼️ Generated workflow diagrams to represent the extended execution architecture.
+
+---
+
+## 🔑 Setup & API Configuration
+
+### 🔐 Required API Credentials
+
+| Workshop Day | API Provider | Environment Variable |
+|---|---|---|
+| DAY 1 | Groq API | `GROQ_API_KEY` |
+| DAY 2 | Groq API | `GROQ_API_KEY` |
+| DAY 3 | Google Gemini API | `GOOGLE_API_KEY` |
+| DAY 4 | Groq API | `GROQ_API_KEY` |
+| DAY 5 | Groq API | `GROQ_API_KEY` |
+| DAY 6 | Groq API | `GROQ_API_KEY` |
+
+### ☁️ Google Colab Configuration
+
+1. Open the **Secrets** panel from the left sidebar.
+2. Add the required `GROQ_API_KEY` and/or `GOOGLE_API_KEY`.
+3. Enable **Notebook access** for the configured credentials.
+4. Access the keys securely from the notebook during execution.
+
+### 💻 Local Environment Configuration
+
+1. Locate the `.env.example` file in the repository root.
+2. Create a `.env` file using it as the reference.
+3. Insert the required API credentials into the environment file.
+4. Use `python-dotenv` to load environment variables across the individual workshop directories.
+
+⚠️ **Security Reminder:** Never expose API credentials in source code or upload your `.env` file to a public GitHub repository.
+
+---
+
+## 🚀 Workshop Learning Progression
+
+| Day | Primary Focus |
+|---|---|
+| DAY 1 | 🧠 LLM Fundamentals & API Connectivity |
+| DAY 2 | 📝 Prompt Engineering & Conversation Memory |
+| DAY 3 | 🧩 Prompt Templates & Model Evaluation |
+| DAY 4 | 🛠️ Tool Calling & Structured Data |
+| DAY 5 | 📚 Memory Systems & RAG |
+| DAY 6 | 🔀 Workflow Orchestration with LangGraph |
